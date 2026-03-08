@@ -1,0 +1,1463 @@
+/* --- AIR FRESHENER HERO --- */
+.air-fresheners-page {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.air-hero {
+    position: relative;
+    width: 100%;
+    height: 75vh; /* Controlled banner height */
+    min-height: 500px;
+    background-color: #f8f8f8;
+    overflow: hidden;
+}
+
+.air-hero-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.air-hero-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    /* Subtle zoom for high-end feel */
+    transform: scale(1.02);
+}
+
+.air-hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Gradient ensures text is readable over the light banner */
+    background: linear-gradient(to right, rgba(255,255,255,0.9) 20%, rgba(255,255,255,0) 80%);
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+}
+
+.air-hero-content {
+    max-width: 650px;
+    z-index: 10;
+}
+
+.air-pre-title {
+    display: block;
+    color: #4a4a4a;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.air-main-title {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    color: #1a1a1a;
+    line-height: 1.1;
+    font-weight: 800;
+}
+
+.gold-text {
+    color: #d4af37;
+}
+
+.air-hero-divider {
+    width: 80px;
+    height: 4px;
+    background-color: #d4af37;
+    margin: 25px 0;
+}
+
+.air-hero-subtitle {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 35px;
+    max-width: 500px;
+}
+
+.air-hero-btns {
+    display: flex;
+    gap: 20px;
+}
+
+.air-btn-primary {
+    padding: 15px 35px;
+    background-color: #1a1a1a;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.air-btn-outline {
+    padding: 15px 35px;
+    border: 2px solid #1a1a1a;
+    color: #1a1a1a;
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.air-btn-primary:hover {
+    background-color: #d4af37;
+    color: #fff;
+}
+
+/* --- MOBILE & TABLET RESPONSIVENESS --- */
+@media (max-width: 991px) {
+    .air-hero-overlay {
+        background: rgba(255, 255, 255, 0.75); /* Center-wash for mobile */
+        justify-content: center;
+        text-align: center;
+        padding: 0 5%;
+    }
+
+    .air-hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .air-hero-divider {
+        margin: 20px auto;
+    }
+
+    .air-hero-btns {
+        flex-direction: column;
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .air-hero {
+        height: 65vh;
+    }
+    .air-main-title {
+        font-size: 2rem;
+    }
+}
+
+/* Animations */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes expandWidth {
+    from { width: 0; }
+    to { width: 80px; }
+}
+
+.slide-up { animation: slideUp 1s ease forwards; }
+.expand { animation: expandWidth 1.2s ease forwards; }
+.fade-in { animation: fadeIn 1.5s ease forwards; }
+
+/* --- FINAL CENTERING FIX FOR MOBILE --- */
+@media (max-width: 768px) {
+    /* 1. Force the overlay to occupy full width without invisible padding shifts */
+    .air-hero-overlay {
+        left: 0 !important;
+        width: 100% !important;
+        padding: 0 20px !important; /* Balanced side breathing room */
+        justify-content: center !important;
+        align-items: center !important;
+        text-align: center !important;
+        /* Uniform background wash to prevent "right-side" light bias */
+        background: rgba(255, 255, 255, 0.6) !important;
+    }
+
+    /* 2. Lock the content container to the horizontal center */
+    .air-hero-content {
+        margin: 0 auto !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        transform: none !important; /* Neutralizes any animation offsets */
+    }
+
+    /* 3. Center the title and buttons specifically */
+    .air-main-title {
+        width: 100% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    .air-hero-btns {
+        margin: 0 auto !important;
+        align-items: center !important;
+        width: 100% !important;
+    }
+
+    /* 4. Ensure buttons are centered and not leaning */
+    .air-btn-primary, 
+    .air-btn-outline {
+        width: 100% !important;
+        max-width: 280px !important;
+        margin: 0 auto !important;
+        text-align: center !important;
+        display: block !important;
+    }
+
+    /* 5. Center the gold divider line */
+    .air-hero-divider {
+        margin: 20px auto !important;
+    }
+
+    /* 6. Fix background image positioning to ensure full coverage */
+    .air-hero-bg {
+        width: 100% !important;
+        object-fit: cover !important;
+        object-position: center !important;
+        transform: scale(1.1) !important; /* Slightly more zoom for mobile stability */
+    }
+}
+
+/* Extra small devices (iPhone SE, etc) */
+@media (max-width: 480px) {
+    .air-main-title {
+        font-size: 1.8rem !important;
+    }
+    
+    .air-hero {
+        height: 60vh !important; /* Keeps the banner compact on tall screens */
+    }
+}
+
+/* --- THE ULTIMATE CENTERING OVERRIDE --- */
+@media (max-width: 991px) {
+    /* Force the Hero container to be exactly the width of the phone screen */
+    .air-hero {
+        width: 100vw !important;
+        left: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .air-hero-wrapper {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+
+    /* Reset the overlay to be a strict flex-center box */
+    .air-hero-overlay {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        padding: 0 15px !important; /* Minimal side gap */
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important; /* Horizontal Center */
+        align-items: center !important;    /* Vertical Center */
+        background: rgba(255, 255, 255, 0.5) !important; /* Uniform wash */
+    }
+
+    /* Neutralize the content box's width and alignment */
+    .air-hero-content {
+        width: 100% !important;
+        max-width: 500px !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        text-align: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        transform: none !important; /* Stop any animation-induced right-shift */
+    }
+
+    /* Ensure every child element inside content is centered */
+    .air-main-title, 
+    .air-hero-subtitle, 
+    .air-pre-title,
+    .air-hero-btns {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        text-align: center !important;
+    }
+
+    /* Fix the button container to not float right */
+    .air-hero-btns {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 15px !important;
+    }
+
+    .air-btn-primary, 
+    .air-btn-outline {
+        width: 250px !important; /* Consistent centered width */
+        margin: 0 auto !important;
+    }
+
+    /* Center the gold line divider */
+    .air-hero-divider {
+        margin: 15px auto !important;
+    }
+}
+
+/* Fix for background image scaling to prevent edge gaps */
+@media (max-width: 768px) {
+    .air-hero-bg {
+        width: 100vw !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        transform: scale(1.1) !important;
+    }
+}
+
+/* --- ABSOLUTE PRECISION CENTERING --- */
+@media (max-width: 991px) {
+    /* 1. Remove the left-weighted padding that pushes content right */
+    .air-hero-overlay {
+        padding: 0 !important; 
+        left: 0 !important;
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        /* Uniform background wash to remove visual right-side bias */
+        background: rgba(255, 255, 255, 0.4) !important;
+    }
+
+    /* 2. Force the content block to anchor at the exact 50% mark */
+    .air-hero-content {
+        position: relative !important;
+        left: 0 !important;
+        margin: 0 auto !important;
+        width: 90% !important; /* Provides consistent safe-zone on both sides */
+        max-width: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        transform: none !important; /* Prevents animation "drifting" */
+    }
+
+    /* 3. Center all text elements and remove inherited left margins */
+    .air-main-title, 
+    .air-hero-subtitle, 
+    .air-pre-title {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    /* 4. Reset the button container to center vertically */
+    .air-hero-btns {
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin-left: 0 !important;
+        gap: 15px !important;
+    }
+
+    /* 5. Match button widths for a premium, balanced look */
+    .air-btn-primary,  
+    .air-btn-outline {
+        width: 100% !important;
+        max-width: 260px !important;
+        margin: 0 !important;
+        display: block !important;
+    }
+}
+
+/* --- COLLECTION MARQUEE SECTION --- */
+.air-collection-marquee {
+    padding: 100px 0;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.marquee-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.gold-subtitle {
+    display: block;
+    color: #d4af37;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+}
+
+.marquee-header h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: #1a1a1a;
+    font-weight: 800;
+}
+
+.marquee-wrapper {
+    display: flex;
+    overflow: hidden;
+    margin-bottom: 40px;
+    user-select: none;
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+.marquee-track {
+    display: flex;
+    gap: 30px;
+    padding: 20px 0;
+    animation: scrollLeft 30s linear infinite;
+    width: max-content;
+}
+
+.reverse .marquee-track {
+    animation: scrollRight 30s linear infinite;
+}
+
+/* Pause on hover for premium user experience */
+.marquee-wrapper:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.product-card {
+    width: 280px;
+    background: #fbfbfb;
+    padding: 30px;
+    text-align: center;
+    border: 1px solid #eee;
+    transition: 0.4s ease;
+    flex-shrink: 0;
+}
+
+.product-card:hover {
+    border-color: #d4af37;
+    background: #fff;
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+}
+
+.product-img-box {
+    width: 100%;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.product-img-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: 0.5s ease;
+}
+
+.product-card h4 {
+    font-size: 1.2rem;
+    color: #1a1a1a;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.product-cat {
+    font-size: 0.8rem;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes scrollLeft {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-50% - 15px)); }
+}
+
+@keyframes scrollRight {
+    0% { transform: translateX(calc(-50% - 15px)); }
+    100% { transform: translateX(0); }
+}
+
+/* --- RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .air-collection-marquee {
+        padding: 60px 0;
+    }
+    
+    .product-card {
+        width: 220px;
+        padding: 20px;
+    }
+
+    .product-img-box {
+        height: 220px;
+    }
+
+    .marquee-track {
+        animation-duration: 20s; /* Faster scroll for mobile */
+    }
+}
+
+/* --- SEARCH & GRID SECTION --- */
+.air-search-section {
+    padding: 80px 5%;
+    background-color: #fdfdfd;
+}
+
+.search-box-container {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 60px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+    font-weight: 800;
+    color: #1a1a1a;
+}
+
+.search-bar-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border-radius: 50px;
+    background: white;
+    border: 1px solid #eee;
+    padding: 5px 25px;
+    transition: 0.3s;
+}
+
+.search-bar-wrapper:focus-within {
+    border-color: #d4af37;
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);
+}
+
+.air-search-input {
+    width: 100%;
+    padding: 15px 10px;
+    border: none;
+    outline: none;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.search-icon {
+    font-size: 1.2rem;
+    opacity: 0.5;
+}
+
+/* --- PRODUCT GRID --- */
+.air-products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    min-height: 400px;
+}
+
+.product-grid-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #f0f0f0;
+    transition: 0.4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-grid-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+.grid-img-container {
+    height: 280px;
+    background: #f9f9f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.grid-img-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.grid-content {
+    padding: 25px;
+    text-align: center;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.grid-cat {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #d4af37;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.grid-content h3 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: #1a1a1a;
+}
+
+.grid-inquiry-btn {
+    margin-top: auto;
+    padding: 12px;
+    border: 1px solid #1a1a1a;
+    text-decoration: none;
+    color: #1a1a1a;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    border-radius: 5px;
+}
+
+.grid-inquiry-btn:hover {
+    background: #1a1a1a;
+    color: white;
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 100px 0;
+    color: #888;
+    font-size: 1.2rem;
+}
+
+/* --- RESPONSIVENESS --- */
+@media (max-width: 1200px) {
+    .air-products-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 900px) {
+    .air-products-grid { grid-template-columns: repeat(2, 1fr); }
+    .section-title { font-size: 2rem; }
+}
+
+@media (max-width: 600px) {
+    .air-products-grid { 
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .grid-img-container { height: 240px; }
+    .search-bar-wrapper { padding: 2px 15px; }
+}
+
+/* --- INFORMATIVE SECTION --- */
+.air-info-section {
+    padding: 120px 0;
+    background-color: #fcfcfc;
+    overflow: hidden;
+}
+
+.info-flex-container {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    flex-wrap: wrap; /* Critical for responsiveness */
+}
+
+.info-content-block {
+    flex: 1;
+    min-width: 350px;
+}
+
+.info-description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #555;
+    margin: 25px 0 40px 0;
+}
+
+/* Scent Pyramid Styling */
+.scent-pyramid {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.pyramid-level {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.level-indicator {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #d4af37;
+    padding-top: 5px;
+    border-bottom: 2px solid #d4af37;
+}
+
+.level-text strong {
+    display: block;
+    font-size: 1.1rem;
+    color: #1a1a1a;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.level-text p {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* Image Block with Premium Frame */
+.info-image-block {
+    flex: 1;
+    min-width: 350px;
+    display: flex;
+    justify-content: center;
+}
+
+.premium-border-frame {
+    padding: 20px;
+    border: 1px solid #d4af37;
+    position: relative;
+}
+
+.premium-border-frame img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    filter: grayscale(20%);
+}
+
+/* --- RESPONSIVE FIXES --- */
+
+@media (max-width: 992px) {
+    .air-info-section {
+        padding: 60px 0; /* Reduced padding for mobile */
+    }
+
+    .info-flex-container {
+        gap: 40px;
+        flex-direction: column; /* Stacks the content */
+        justify-content: center;
+        align-items: center;
+        text-align: center; /* Centers all text headers and paras */
+    }
+
+    .info-content-block, 
+    .info-image-block {
+        flex: none;
+        width: 100%;
+        min-width: 0; /* Removes the 350px constraint causing the right-shift */
+        max-width: 100%;
+    }
+
+    .info-description {
+        margin: 20px auto 40px auto;
+        max-width: 600px; /* Keeps text readable on tablets */
+    }
+
+    .scent-pyramid {
+        align-items: center; /* Centers the pyramid levels */
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .pyramid-level {
+        flex-direction: column; /* Stacks number above text */
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .level-indicator {
+        border-bottom: 2px solid #d4af37;
+        display: inline-block;
+        padding-bottom: 2px;
+    }
+
+    .premium-border-frame {
+        max-width: 280px; /* Prevents the image from being too large on mobile */
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .air-info-section {
+        padding: 40px 15px;
+    }
+
+    .info-content-block h2 {
+        font-size: 1.8rem; /* Adjusts heading size for small screens */
+    }
+
+    .info-description {
+        font-size: 0.95rem;
+    }
+
+    .level-text strong {
+        font-size: 1rem;
+    }
+}
+
+/* --- QUALITY STRIP --- */
+.quality-strip {
+    background: #1a1a1a;
+    padding: 60px 0;
+    color: #fff;
+}
+
+.strip-grid {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+}
+
+.strip-title {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: #d4af37;
+    margin-bottom: 5px;
+}
+
+.strip-desc {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.7;
+}
+
+.strip-divider {
+    width: 1px;
+    height: 50px;
+    background: rgba(212, 175, 55, 0.3);
+}
+
+/* --- RESPONSIVENESS --- */
+@media (max-width: 992px) {
+    .info-flex-container {
+        flex-direction: column-reverse; /* Image moves to top on tablets */
+        text-align: center;
+        gap: 50px;
+    }
+
+    .pyramid-level {
+        text-align: left;
+    }
+
+    .strip-grid {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .strip-divider {
+        width: 50px;
+        height: 1px;
+    }
+}
+
+@media (max-width: 480px) {
+    .air-info-section {
+        padding: 60px 20px;
+    }
+
+    .info-content-block {
+        min-width: 100%;
+    }
+
+    .level-text strong {
+        font-size: 1rem;
+    }
+}
+
+/* --- Global Variables & Resets --- */
+:root {
+    --gold: #d4af37;
+    --dark: #121212;
+    --light-grey: #f8f8f8;
+    --border: rgba(212, 175, 55, 0.2);
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+/* --- Info Section (Split Layout) --- */
+.air-info-section {
+    padding: 100px 0;
+    background: #fff;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 100px;
+    align-items: center;
+}
+
+.section-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--light-grey);
+    font-weight: 900;
+    display: block;
+    line-height: 1;
+}
+
+.premium-heading {
+    font-size: 2.8rem;
+    margin-top: -20px;
+    line-height: 1.1;
+    color: var(--dark);
+}
+
+.premium-para {
+    font-size: 1.1rem;
+    color: #666;
+    margin: 30px 0;
+    line-height: 1.7;
+}
+
+/* Scent Specs */
+.scent-specs {
+    margin-top: 50px;
+    border-left: 2px solid var(--gold);
+    padding-left: 30px;
+}
+
+.spec-item {
+    margin-bottom: 30px;
+}
+
+.spec-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.spec-title {
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--dark);
+}
+
+.spec-timing {
+    font-size: 0.8rem;
+    color: var(--gold);
+    text-transform: uppercase;
+}
+
+.spec-item p {
+    font-size: 0.95rem;
+    color: #777;
+}
+
+/* Image Side */
+.image-frame {
+    position: relative;
+    padding: 20px;
+    border: 1px solid var(--border);
+}
+
+.image-frame img {
+    width: 100%;
+    display: block;
+    filter: brightness(0.95);
+}
+
+.frame-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: var(--dark);
+    color: var(--gold);
+    padding: 20px;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+/* --- Search & Grid --- */
+.search-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.premium-search-input {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    padding: 10px 0;
+    width: 300px;
+    outline: none;
+    color: var(--dark);
+}
+
+.search-bar-line {
+    height: 2px;
+    background: var(--light-grey);
+    position: relative;
+}
+
+.search-bar-line::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 50px;
+    height: 100%;
+    background: var(--gold);
+}
+
+/* --- Tech Specs (Responsive Grid) --- */
+.tech-specs-section {
+    padding: 80px 0;
+    background: var(--dark);
+    color: #fff;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+.tech-box h4 {
+    color: var(--gold);
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.tech-box p {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    line-height: 1.6;
+}
+
+/* --- RESPONSIVENESS (The "Mobile First" approach) --- */
+
+@media (max-width: 1024px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+    
+    .info-visual-side {
+        order: -1; /* Image moves above text on tablets */
+    }
+    
+    .premium-heading {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .search-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .premium-search-input {
+        width: 100%;
+    }
+    
+    .air-hero-content h1 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-number { 
+        font-size: 2.5rem;
+    }
+    
+    .scent-specs {
+        padding-left: 20px;
+    }
+    
+    .frame-badge {
+        right: 0;
+        bottom: 0;
+        padding: 15px;
+    }
+}
+
+/* --- AI ATMOSPHERE SECTION --- */
+.air-ai-section {
+    padding: 100px 5%;
+    background: #050a15; 
+    position: relative;
+    display: flex;
+    justify-content: center; /* Centers the card horizontally */
+}
+
+.air-ai-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.air-ai-glass-card {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 30px;
+    padding: 80px 40px;
+    
+    /* Strong Centering Logic */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Forces all children (title, p, button) to center */
+    text-align: center;
+    
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+}
+
+.air-ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(212, 175, 55, 0.1);
+    padding: 8px 20px;
+    border-radius: 100px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.air-ai-title {
+    font-size: clamp(2rem, 5vw, 3.5rem); /* Responsive font sizing */
+    color: #fff;
+    margin-bottom: 25px;
+    line-height: 1.2;
+    width: 100%;
+}
+
+.air-ai-description {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    max-width: 650px;
+    margin: 0 auto 40px; /* margin auto ensures it stays centered */
+    line-height: 1.8;
+}
+
+.air-ai-features {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 50px;
+    flex-wrap: wrap; /* Allows pills to wrap on small screens */
+    width: 100%;
+}
+
+.feature-pill {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    white-space: nowrap;
+}
+
+/* THE BUTTON - CENTERED & RESPONSIVE */
+.air-ai-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: linear-gradient(135deg, #d4af37, #b8860b);
+    color: #050a15;
+    padding: 20px 45px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.4s ease;
+    box-shadow: 0 15px 35px rgba(212, 175, 55, 0.3);
+    
+    /* Ensure no weird shifts */
+    margin: 0 auto; 
+    width: auto;
+    min-width: 250px;
+}
+
+.air-ai-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(212, 175, 55, 0.5);
+    background: #fff; /* Premium white-gold hover effect */
+    color: #000;
+}
+
+/* Ambient Accents */
+.ambient-glow-1, .ambient-glow-2 {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(212, 175, 55, 0.08);
+    filter: blur(100px);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+}
+.ambient-glow-1 { top: -10%; left: -10%; }
+.ambient-glow-2 { bottom: -10%; right: -10%; }
+
+/* --- MEDIA QUERIES --- */
+
+@media (max-width: 768px) {
+    .air-ai-section {
+        padding: 60px 20px;
+    }
+    
+    .air-ai-glass-card {
+        padding: 50px 20px;
+        border-radius: 20px;
+    }
+
+    .air-ai-btn {
+        width: 100%; /* Full width on mobile is much more "Premium App" style */
+        padding: 18px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .feature-pill {
+        padding: 6px 14px;
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .air-ai-title {
+        font-size: 1.8rem;
+    }
+    
+    .air-ai-description {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+}
+
+/* --- AI ATMOSPHERE SECTION --- */
+.air-ai-section {
+    padding: 120px 5%;
+    background: #030712; /* Deep Obsidian */
+    display: flex;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.air-ai-container {
+    width: 100%;
+    max-width: 1100px;
+}
+
+.air-ai-glass-card {
+    position: relative;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 40px;
+    padding: 100px 40px;
+    
+    /* The core centering fix */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    
+    box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.7);
+}
+
+/* Badge Styling */
+.air-ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 24px;
+    background: rgba(212, 175, 55, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 100px;
+    margin-bottom: 35px;
+}
+
+.badge-dot {
+    width: 6px;
+    height: 6px;
+    background: #d4af37;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #d4af37;
+    animation: pulse-gold 2s infinite;
+}
+
+@keyframes pulse-gold {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.badge-text {
+    color: #d4af37;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+/* Typography */
+.air-ai-title {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    color: #ffffff;
+    font-weight: 300;
+    margin-bottom: 25px;
+    line-height: 1.1;
+}
+
+.gold-text {
+    color: #d4af37;
+    font-style: italic;
+    font-family: serif; /* Gives a high-end fashion look */
+}
+
+.air-ai-description {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    max-width: 700px;
+    line-height: 1.8;
+    margin-bottom: 45px;
+}
+
+/* Features */
+.air-ai-features {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+}
+
+.feature-pill {
+    padding: 8px 22px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+    border-radius: 100px;
+    font-size: 0.85rem;
+    transition: 0.3s;
+}
+
+.feature-pill:hover {
+    border-color: #d4af37;
+    color: #fff;
+}
+
+/* THE BUTTON - ROCK SOLID CENTERING */
+.air-ai-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: #d4af37;
+    color: #030712;
+    padding: 22px 50px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    
+    /* Fix for shifting */
+    margin: 0 auto;
+    width: fit-content;
+    border: 2px solid #d4af37;
+}
+
+.air-ai-btn:hover {
+    background: transparent;
+    color: #fff;
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+}
+
+.btn-arrow {
+    transition: transform 0.4s ease;
+}
+
+.air-ai-btn:hover .btn-arrow {
+    transform: translateX(8px);
+}
+
+/* Decorative Glows */
+.ambient-glow-1, .ambient-glow-2 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(212,175,55,0.05) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+}
+.ambient-glow-1 { top: -10%; left: -10%; }
+.ambient-glow-2 { bottom: -10%; right: -10%; }
+
+/* --- RESPONSIVE FIXES --- */
+@media (max-width: 768px) {
+    .air-ai-section {
+        padding: 80px 20px;
+    }
+    
+    .air-ai-glass-card {
+        padding: 60px 20px;
+        border-radius: 30px;
+    }
+
+    .air-ai-btn {
+        width: 85%; /* Better UX on mobile */
+        max-width: 350px;
+        padding: 20px;
+    }
+    
+    .air-ai-features {
+        gap: 10px;
+    }
+}

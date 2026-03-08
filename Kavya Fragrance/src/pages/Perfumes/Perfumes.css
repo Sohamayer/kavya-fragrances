@@ -1,0 +1,1094 @@
+/* --- PERFUME HERO SECTION --- */
+.perfume-hero {
+    position: relative;
+    width: 100%;
+    height: 85vh; /* Optimal height for premium feel */
+    overflow: hidden;
+    background-color: #f4f1f0; /* Fallback color matching banner */
+}
+
+.perfume-hero-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.perfume-hero-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.perfume-hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0) 100%);
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+}
+
+.perfume-hero-content {
+    max-width: 650px;
+    color: #ffffff;
+}
+
+.perfume-pre-title {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 0.9rem;
+    color: #d4af37; /* Gold */
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.perfume-main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    font-weight: 700;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+}
+
+.gold-text {
+    color: #d4af37;
+}
+
+.perfume-hero-divider {
+    width: 80px;
+    height: 3px;
+    background: #d4af37;
+    margin-bottom: 25px;
+}
+
+.perfume-hero-subtitle {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 35px;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 500px;
+}
+
+/* BUTTONS */
+.perfume-hero-btns {
+    display: flex;
+    gap: 20px;
+}
+
+.perfume-btn-primary {
+    padding: 15px 35px;
+    background: #d4af37;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+    border: 1px solid #d4af37;
+}
+
+.perfume-btn-primary:hover {
+    background: #b8952e;
+    transform: translateY(-3px);
+}
+
+.perfume-btn-outline {
+    padding: 15px 35px;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+.perfume-btn-outline:hover {
+    background: #ffffff;
+    color: #1a1a1a;
+}
+
+/* --- RESPONSIVENESS --- */
+
+@media (max-width: 1024px) {
+    .perfume-main-title {
+        font-size: 2.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .perfume-hero {
+        height: 70vh;
+    }
+
+    .perfume-hero-overlay {
+        background: rgba(0,0,0,0.4); /* Darken slightly for readability on small screens */
+        justify-content: center;
+        text-align: center;
+        padding: 0 20px;
+    }
+
+    .perfume-hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .perfume-main-title {
+        font-size: 2.2rem;
+    }
+
+    .perfume-hero-divider {
+        margin: 0 auto 25px auto;
+    }
+
+    .perfume-hero-btns {
+        flex-direction: column;
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .perfume-main-title {
+        font-size: 1.8rem;
+    }
+    
+    .perfume-hero-subtitle {
+        font-size: 1rem;
+    }
+}
+
+/* --- MOBILE CENTER ALIGNMENT FIX --- */
+
+@media (max-width: 768px) {
+    .perfume-hero-overlay {
+        /* Reset padding to prevent side-pushing */
+        padding: 0 15px !important;
+        /* Ensure the flex container centers children */
+        justify-content: center !important;
+        /* Remove the linear gradient that might affect visual balance */
+        background: rgba(0, 0, 0, 0.5) !important;
+    }
+
+    .perfume-hero-content {
+        /* Ensure the content block doesn't exceed screen width */
+        width: 100% !important;
+        max-width: 100% !important;
+        /* Clear any potential margins */
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .perfume-main-title {
+        /* Force text to stay within viewport */
+        width: 100% !important;
+        word-wrap: break-word;
+        padding: 0 10px;
+    }
+
+    .perfume-hero-subtitle {
+        /* Prevent long text from pushing the container */
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding: 0 10px;
+    }
+
+    .perfume-hero-btns {
+        /* Ensure buttons stay centered and don't stretch the page */
+        width: 100% !important;
+        max-width: 280px !important;
+        margin: 0 auto !important;
+        gap: 15px !important;
+    }
+
+    .perfume-btn-primary, 
+    .perfume-btn-outline {
+        width: 100% !important;
+        padding: 12px 20px !important;
+        box-sizing: border-box; /* Includes padding in width calculation */
+    }
+}
+
+/* Specific fix for very small devices */
+@media (max-width: 380px) {
+    .perfume-main-title {
+        font-size: 1.6rem !important;
+    }
+    
+    .perfume-hero {
+        height: 60vh !important; /* Slightly shorter for small phones */
+    }
+}
+
+/* --- FINAL ATOMIC RESPONSIVE FIX --- */
+
+@media (max-width: 768px) {
+    /* 1. Prevent the entire page from horizontal scrolling */
+    .perfumes-page {
+        overflow-x: hidden;
+        width: 100%;
+        position: relative;
+    }
+
+    /* 2. Force the hero and wrapper to exactly screen width */
+    .perfume-hero, 
+    .perfume-hero-wrapper {
+        width: 100vw !important;
+        max-width: 100% !important;
+        left: 0;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* 3. Re-center the overlay absolutely */
+    .perfume-hero-overlay {
+        width: 100% !important;
+        padding: 0 !important; /* Remove all padding that pushes content */
+        left: 0 !important;
+        display: flex !important;
+        justify-content: center !important; /* Horizontal center */
+        align-items: center !important;     /* Vertical center */
+        text-align: center !important;
+    }
+
+    /* 4. The Content Block must have no side margins */
+    .perfume-hero-content {
+        width: 90% !important; /* Give it a little breathing room on sides */
+        max-width: 90% !important;
+        margin: 0 auto !important; /* Force margin auto for centering */
+        padding: 0 !important;
+        transform: none !important; /* Ensure no JS animations are shifting it */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* 5. Title and Subtitle text alignment */
+    .perfume-main-title {
+        font-size: 2rem !important;
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding: 0 !important;
+    }
+
+    .perfume-hero-subtitle {
+        width: 100% !important;
+        margin: 15px 0 25px 0 !important;
+        padding: 0 10px !important;
+        font-size: 0.95rem !important;
+    }
+
+    /* 6. Buttons container centering */
+    .perfume-hero-btns {
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 12px !important;
+    }
+
+    .perfume-btn-primary, 
+    .perfume-btn-outline {
+        width: 80% !important; /* Buttons take 80% of the centered content */
+        max-width: 280px;
+        margin: 0 auto !important;
+    }
+}
+
+/* Extra safety for very small screens (iPhone SE, etc) */
+@media (max-width: 380px) {
+    .perfume-main-title {
+        font-size: 1.7rem !important;
+    }
+}
+
+/* --- SIGNATURE BOUTIQUE MARQUEE --- */
+.perfume-collection-marquee {
+    padding: 100px 0;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.marquee-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+/* Uses the same gold-subtitle style for consistency */
+.gold-subtitle {
+    display: block;
+    color: #d4af37;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+}
+
+.marquee-wrapper {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+    /* This creates the premium "fade out" effect on the left and right edges */
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+.marquee-track {
+    display: flex;
+    gap: 30px;
+    padding: 20px 0;
+    animation: scrollLeftPerfume 30s linear infinite;
+    width: max-content;
+}
+
+/* Pause on hover */
+.marquee-wrapper:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+/* --- PRODUCT CARD STYLING --- */
+.product-card {
+    width: 280px;
+    background: #fbfbfb;
+    padding: 30px;
+    text-align: center;
+    border: 1px solid #eee;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    flex-shrink: 0;
+    position: relative;
+}
+
+.product-img-box {
+    width: 100%;
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-img-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: 0.5s ease;
+}
+
+/* Hover Overlay for Inquiry */
+.product-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(26, 26, 26, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: 0.3s ease;
+}
+
+.product-card:hover .product-card-overlay {
+    opacity: 1;
+}
+
+.inquiry-link {
+    color: #fff;
+    border: 1px solid #d4af37;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.product-card:hover {
+    border-color: #d4af37;
+    background: #fff;
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+}
+
+.product-card h4 {
+    font-size: 1.2rem;
+    color: #1a1a1a;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+/* --- ANIMATION --- */
+@keyframes scrollLeftPerfume {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-50% - 15px)); }
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .perfume-collection-marquee {
+        padding: 60px 0;
+    }
+    
+    .product-card {
+        width: 240px;
+        padding: 20px;
+    }
+
+    .product-img-box {
+        height: 260px;
+    }
+
+    .marquee-track {
+        animation-duration: 20s; /* Faster scroll on mobile */
+    }
+
+    /* Disable mask on mobile if it causes performance issues, or keep for style */
+    .marquee-wrapper {
+        mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    }
+}
+
+/* --- LUXURY EXPLORER --- */
+.perfume-explorer {
+    padding: 120px 5%;
+    background-color: #ffffff;
+}
+
+.explorer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.explorer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 80px;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 30px;
+}
+
+.explorer-title-box h2 {
+    font-size: 2.8rem;
+    margin-top: 10px;
+}
+
+/* SEARCH INTERFACE */
+.search-interface {
+    position: relative;
+    width: 350px;
+}
+
+.premium-search-input {
+    width: 100%;
+    padding: 12px 0;
+    border: none;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    background: transparent;
+    outline: none;
+}
+
+.search-focus-border {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px; /* Initial small border */
+    height: 2px;
+    background: #d4af37;
+    transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-search-input:focus + .search-focus-border {
+    width: 100%;
+}
+
+/* GRID LAYOUT */
+.perfume-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 60px 40px;
+}
+
+.luxury-grid-card {
+    transition: transform 0.4s ease;
+}
+
+.grid-img-wrapper {
+    position: relative;
+    height: 450px;
+    background: #fbfbfb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid #f5f5f5;
+}
+
+.grid-img-wrapper img {
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: contain;
+    transition: 0.6s ease;
+}
+
+.grid-card-hover {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: 0.4s ease;
+}
+
+.luxury-grid-card:hover .grid-card-hover { opacity: 1; }
+.luxury-grid-card:hover img { transform: scale(1.08); }
+
+.grid-inquiry-btn {
+    border: 1px solid #1a1a1a;
+    color: #1a1a1a;
+    padding: 12px 30px;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.grid-inquiry-btn:hover {
+    background: #1a1a1a;
+    color: #fff;
+}
+
+.grid-details {
+    padding-top: 25px;
+    text-align: left;
+}
+
+.item-size {
+    font-size: 0.75rem;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.grid-details h3 {
+    font-size: 1.4rem;
+    color: #1a1a1a;
+    font-weight: 600;
+}
+
+/* RESPONSIVENESS */
+@media (max-width: 1024px) {
+    .explorer-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 30px;
+    }
+    .search-interface {
+        width: 100%;
+    }
+    .grid-img-wrapper { height: 350px; }
+}
+
+@media (max-width: 768px) {
+    .perfume-explorer { padding: 80px 20px; }
+    .perfume-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 30px;
+    }
+    .explorer-title-box h2 { font-size: 2rem; }
+}
+
+@media (max-width: 480px) {
+    .perfume-grid { grid-template-columns: 1fr; }
+}
+
+/* --- LUXURY CRAFT SECTION --- */
+.luxury-craft-section {
+    padding: 150px 10%;
+    background: #0a0a0a; /* Dark premium background for contrast */
+    color: #fff;
+    overflow: hidden;
+}
+
+.craft-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.craft-content-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 100px;
+    align-items: center;
+}
+
+/* Visual Side */
+.craft-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.main-image-wrapper {
+    width: 80%;
+    height: 600px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.main-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.8);
+    transition: transform 1.5s ease;
+}
+
+.main-image-wrapper:hover img {
+    transform: scale(1.1);
+}
+
+.secondary-image-wrapper {
+    position: absolute;
+    width: 200px;
+    height: 280px;
+    bottom: -50px;
+    right: 0;
+    border: 5px solid #0a0a0a;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    z-index: 2;
+}
+
+.secondary-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.experience-badge {
+    position: absolute;
+    top: 40px;
+    left: -30px;
+    background: #d4af37;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #000;
+    font-weight: 700;
+}
+
+/* Text Side */
+.craft-text-content .section-title {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.luxury-divider {
+    width: 80px;
+    height: 3px;
+    background: #d4af37;
+    margin-bottom: 30px;
+}
+
+.craft-description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #ccc;
+    margin-bottom: 40px;
+}
+
+.notes-feature-grid {
+    display: grid;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.note-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.note-icon {
+    color: #d4af37;
+    font-size: 1.5rem;
+}
+
+.note-text h4 {
+    color: #d4af37;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.note-text p {
+    color: #999;
+    font-size: 0.95rem;
+}
+
+.signature-footer {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 40px;
+}
+
+.signature-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+}
+
+/* --- RESPONSIVENESS --- */
+@media (max-width: 1200px) {
+    .craft-content-grid {
+        grid-template-columns: 1fr;
+        gap: 80px;
+    }
+    .main-image-wrapper { width: 100%; height: 500px; }
+    .secondary-image-wrapper { display: none; } /* Simplify for tablet */
+    .luxury-craft-section { padding: 100px 5%; }
+}
+
+@media (max-width: 768px) {
+    .craft-text-content .section-title { font-size: 2.5rem; }
+    .signature-footer { flex-direction: column; align-items: flex-start; gap: 20px; }
+}
+
+/* --- LUXURY ATTRIBUTES SECTION --- */
+.luxury-attributes {
+    padding: 120px 5%;
+    background-color: #fafafa;
+}
+
+.attributes-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.attributes-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.attributes-header h2 {
+    font-size: 3rem;
+    margin: 15px 0;
+}
+
+.attributes-intro {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #666;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.attributes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 100px;
+}
+
+.attribute-card {
+    background: #fff;
+    padding: 50px 40px;
+    border: 1px solid #eee;
+    transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.attribute-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+    border-color: #d4af37;
+}
+
+.attr-number {
+    font-size: 5rem;
+    font-weight: 800;
+    color: rgba(212, 175, 55, 0.1); /* Subtle gold number */
+    position: absolute;
+    top: -10px;
+    right: 10px;
+    line-height: 1;
+}
+
+.attr-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #1a1a1a;
+}
+
+.attr-content p {
+    color: #777;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.attr-line {
+    width: 40px;
+    height: 2px;
+    background: #d4af37;
+    transition: 0.4s;
+}
+
+.attribute-card:hover .attr-line {
+    width: 100%;
+}
+
+/* CURATION BANNER */
+.curation-banner {
+    background: #1a1a1a;
+    padding: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    position: relative;
+    border-radius: 4px;
+}
+
+.banner-text h3 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.banner-text p {
+    color: #ccc;
+    max-width: 500px;
+}
+
+/* --- RESPONSIVENESS --- */
+@media (max-width: 1024px) {
+    .attributes-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .curation-banner {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .luxury-attributes {
+        padding: 80px 20px;
+    }
+    .attributes-header h2 {
+        font-size: 2.2rem;
+    }
+    .attributes-grid {
+        grid-template-columns: 1fr;
+    }
+    .attribute-card {
+        padding: 40px 30px;
+    }
+    .banner-text h3 {
+        font-size: 1.8rem;
+    }
+}
+
+/* --- AI CONCIERGE SECTION --- */
+.ai-concierge-section {
+    padding: 100px 5%;
+    background: radial-gradient(circle at top right, #1a2b4c, #0a1529);
+    overflow: hidden;
+}
+
+.ai-concierge-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.ai-glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px); /* Safari support */
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 24px;
+    padding: 60px;
+    display: flex;
+    justify-content: space-between; /* Keeps button right on desktop */
+    align-items: center;
+    gap: 40px;
+    position: relative;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+}
+
+/* Subtle Shimmer Effect */
+.ai-glass-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.05), transparent);
+    transform: rotate(45deg);
+    animation: shimmer 8s infinite linear;
+    pointer-events: none;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) rotate(45deg); }
+}
+
+.ai-content-left {
+    flex: 1; /* Takes available space */
+}
+
+.ai-tag {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #d4af37;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    margin-bottom: 25px;
+}
+
+.ai-content-left h2 {
+    font-size: 3.2rem;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.ai-content-left p {
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 500px;
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+
+.ai-action-right {
+    flex-shrink: 0; /* Prevents button from squishing */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Aligns items to the left of the button area */
+}
+
+.ai-benefits {
+    margin-bottom: 35px;
+}
+
+.b-item {
+    color: #fff;
+    margin-bottom: 15px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.b-item span {
+    color: #d4af37;
+    font-weight: bold;
+}
+
+.ai-expert-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: #d4af37;
+    color: #0a1529;
+    padding: 20px 40px;
+    text-decoration: none;
+    border-radius: 60px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+    white-space: nowrap; /* Keeps text on one line */
+}
+
+.ai-expert-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+    background: #fff;
+}
+
+/* --- RESPONSIVENESS --- */
+
+/* For Tablets (1024px and below) */
+@media (max-width: 1024px) {
+    .ai-glass-card {
+        flex-direction: column; /* Stack vertically */
+        text-align: center;
+        padding: 50px 30px;
+        gap: 50px;
+    }
+
+    .ai-content-left p {
+        margin: 0 auto; /* Centers the paragraph */
+    }
+
+    .ai-tag {
+        justify-content: center;
+    }
+
+    .ai-action-right {
+        align-items: center; /* Centers benefits and button */
+        width: 100%;
+    }
+
+    .ai-content-left h2 {
+        font-size: 2.8rem;
+    }
+}
+
+/* For Mobile (768px and below) */
+@media (max-width: 768px) {
+    .ai-concierge-section {
+        padding: 60px 20px;
+    }
+
+    .ai-content-left h2 {
+        font-size: 2.2rem;
+    }
+
+    .ai-content-left p {
+        font-size: 1rem;
+    }
+
+    .ai-expert-btn {
+        width: 100%; /* Full width button on mobile for better UX */
+        padding: 18px 20px;
+        font-size: 0.9rem;
+    }
+
+    .b-item {
+        font-size: 0.9rem;
+        justify-content: center; /* Center benefits text on mobile */
+    }
+}

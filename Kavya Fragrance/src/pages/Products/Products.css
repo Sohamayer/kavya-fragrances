@@ -1,0 +1,736 @@
+/* Container Reset */
+.products-page-container {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* HERO SECTION */
+.products-hero {
+  position: relative;
+  width: 100%;
+  height: 65vh; /* Covers 65% of screen height for a banner look */
+  min-height: 450px;
+  overflow: hidden;
+  background-color: #f8f8f8;
+}
+
+.products-hero-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.products-hero-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures image fits width without distortion */
+  object-position: center right; /* Keeps the product image visible on the right */
+}
+
+/* LEFT SIDE ALIGNMENT */
+.products-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Gradient makes text readable on the left while showing the image on the right */
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.9) 30%, rgba(255, 255, 255, 0.2) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 8%;
+}
+
+.products-hero-content {
+  max-width: 650px;
+  z-index: 10;
+}
+
+.products-pre-title {
+  display: block;
+  color: #d4af37;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.products-main-title {
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  color: #1a1a1a;
+  line-height: 1.1;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.products-hero-divider {
+  width: 60px;
+  height: 4px;
+  background-color: #d4af37;
+  margin-bottom: 25px;
+}
+
+.products-hero-subtitle {
+  font-size: 1.15rem;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 35px;
+}
+
+/* NAVIGATION LINKS */
+.products-hero-links {
+  display: flex;
+  gap: 20px;
+}
+
+.product-nav-link {
+  padding: 12px 30px;
+  background-color: #1a1a1a;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  border: 1px solid #1a1a1a;
+}
+
+.product-nav-link.secondary {
+  background-color: transparent;
+  color: #1a1a1a;
+}
+
+.product-nav-link:hover {
+  background-color: #d4af37;
+  border-color: #d4af37;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* --- FIXED RESPONSIVE SYSTEM --- */
+
+@media (max-width: 1024px) {
+  .products-hero-overlay {
+    padding: 0 5%;
+  }
+}
+
+/* This handles tablets and mobiles */
+@media (max-width: 991px) {
+  .products-hero-overlay {
+    /* KEY FIX: Change from flex-start to center */
+    justify-content: center !important; 
+    align-items: center !important;
+    text-align: center;
+    padding: 0 20px;
+    
+    /* Remove the 'left-heavy' gradient for a centered subtle wash */
+    background: rgba(255, 255, 255, 0.75) !important; 
+  }
+
+  .products-hero-content {
+    max-width: 100%;
+    margin: 0 auto !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers items inside the box */
+  }
+
+  .products-hero-divider {
+    margin: 0 auto 25px !important; /* Forces the gold line to center */
+  }
+
+  .products-hero-links {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .products-hero {
+    height: 60vh;
+  }
+
+  .products-main-title {
+    font-size: 2.4rem;
+  }
+
+  .products-hero-links {
+    flex-direction: column; /* Stack buttons on smaller screens */
+    align-items: center;
+    gap: 15px;
+  }
+
+  .product-nav-link {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .products-hero {
+    height: 75vh; /* Extra height for small phones to prevent text overlap */
+  }
+  
+  .products-main-title {
+    font-size: 2rem;
+  }
+}
+
+/* --- ULTIMATE CENTER FIX FOR MOBILE --- */
+@media (max-width: 991px) {
+  .products-hero-overlay {
+    /* Reset padding that might be pushing the box */
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    display: block !important; /* Switch from flex to block for absolute positioning of child */
+  }
+
+  .products-hero-content {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 90% !important;
+    max-width: 500px !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* Ensure all text elements treat their box as centered */
+  .products-main-title, 
+  .products-hero-subtitle, 
+  .products-pre-title {
+    text-align: center !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .products-hero-links {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    gap: 15px !important;
+  }
+
+  .product-nav-link {
+    width: 250px !important; /* Fixed width for balanced buttons on mobile */
+    margin: 0 auto !important;
+  }
+}
+
+/* --- SECTION 2: CATEGORY EXPLORER --- */
+.products-category-explorer {
+  padding: 100px 8%;
+  background-color: #ffffff;
+}
+
+.category-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.category-title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  color: #1a1a1a;
+  margin-bottom: 10px;
+}
+
+.category-split-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.category-card {
+  background: #fdfdfd;
+  border: 1px solid #f0f0f0;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+.card-content-wrapper {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  padding: 40px 60px;
+}
+
+.card-content-wrapper.reverse {
+  grid-template-columns: 1fr 1.2fr;
+}
+
+/* Text Styling */
+.card-label {
+  color: #d4af37;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.text-area h3 {
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  color: #1a1a1a;
+}
+
+.text-area p {
+  color: #666;
+  line-height: 1.7;
+  margin-bottom: 30px;
+  max-width: 400px;
+}
+
+.explore-btn {
+  display: inline-block;
+  padding: 12px 35px;
+  border: 1.5px solid #1a1a1a;
+  color: #1a1a1a;
+  text-decoration: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+}
+
+.explore-btn:hover {
+  background-color: #1a1a1a;
+  color: #fff;
+}
+
+/* Floating Image Animations */
+.visual-area {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.floating-img, .floating-img-delayed {
+  height: 350px;
+  width: auto;
+  object-fit: contain;
+  z-index: 2;
+  filter: drop-shadow(0 15px 15px rgba(0,0,0,0.1));
+}
+
+.floating-img {
+  animation: float 4s ease-in-out infinite;
+}
+
+.floating-img-delayed {
+  animation: float 4s ease-in-out infinite 1s; /* Offset start time */
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+.image-shadow {
+  position: absolute;
+  bottom: 0;
+  width: 150px;
+  height: 20px;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.1) 0%, transparent 70%);
+  z-index: 1;
+  animation: shadowScale 4s ease-in-out infinite;
+}
+
+.freshener-side .image-shadow { animation-delay: 1s; }
+
+@keyframes shadowScale {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(0.7); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+
+/* --- RESPONSIVE DESIGN --- */
+
+@media (max-width: 1024px) {
+  .card-content-wrapper, .card-content-wrapper.reverse {
+    grid-template-columns: 1fr 1fr;
+    padding: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .products-category-explorer {
+    padding: 60px 5%;
+  }
+
+  .card-content-wrapper, .card-content-wrapper.reverse {
+    grid-template-columns: 1fr; /* Stack vertically on mobile */
+    text-align: center;
+    padding: 50px 30px;
+  }
+
+  .visual-area {
+    order: -1; /* Image comes first on mobile */
+    margin-bottom: 40px;
+  }
+
+  .floating-img, .floating-img-delayed {
+    height: 280px; /* Smaller images on mobile */
+  }
+
+  .text-area p {
+    margin: 0 auto 30px;
+  }
+}
+
+/* --- SECTION 3: THE SENSORY PROCESS --- */
+.products-process-section {
+  padding: 100px 8%;
+  background-color: #111111; /* Dark premium contrast */
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.process-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.process-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.gold-subtitle {
+  color: #d4af37;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.process-main-title {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.process-line {
+  width: 80px;
+  height: 3px;
+  background-color: #d4af37;
+  margin: 25px auto 0;
+}
+
+/* Steps Stack */
+.process-steps-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.process-item {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 3px solid #d4af37;
+  transition: all 0.4s ease;
+}
+
+.process-item:hover {
+  background: rgba(212, 175, 55, 0.08);
+  transform: translateX(10px);
+}
+
+/* Alternating item alignment for a premium feel */
+.process-item:nth-child(even) {
+  flex-direction: row-reverse;
+  border-left: none;
+  border-right: 3px solid #d4af37;
+}
+
+.process-number {
+  font-size: 4rem;
+  font-weight: 900;
+  color: rgba(212, 175, 55, 0.2);
+  font-family: serif;
+}
+
+.process-info h3 {
+  font-size: 1.8rem;
+  color: #d4af37;
+  margin-bottom: 15px;
+}
+
+.process-info p {
+  color: #cccccc;
+  line-height: 1.8;
+  font-size: 1.05rem;
+  max-width: 600px;
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+
+@media (max-width: 991px) {
+  .products-process-section {
+    padding: 80px 5%;
+  }
+  
+  .process-item, .process-item:nth-child(even) {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+    padding: 30px;
+    border-left: 3px solid #d4af37;
+    border-right: none;
+  }
+
+  .process-info p {
+    margin: 0 auto;
+  }
+  
+  .process-number {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .process-main-title {
+    font-size: 2.2rem;
+  }
+
+  .process-info h3 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Animation Keyframes (If not already in your file) */
+.slide-left {
+  animation: slideLeft 1s ease forwards;
+}
+
+.slide-right {
+  animation: slideRight 1s ease forwards;
+}
+
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* --- SECTION 4: FINAL CTA --- */
+.products-final-cta {
+  position: relative;
+  padding: 120px 8%;
+  background-image: url('../../assets/banner.jpg'); /* Using your hero bg for continuity */
+  background-attachment: fixed; /* Parallax effect */
+  background-position: center;
+  background-size: cover;
+  text-align: center;
+  overflow: hidden;
+}
+
+.cta-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75); /* Darker overlay for text readability */
+  z-index: 1;
+}
+
+.cta-container {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.cta-pre-title {
+  display: block;
+  color: #d4af37;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.cta-title {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  color: #fff;
+  line-height: 1.2;
+  font-weight: 800;
+  margin-bottom: 25px;
+}
+
+.cta-description {
+  font-size: 1.1rem;
+  color: #ccc;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.cta-btn-primary {
+  padding: 15px 40px;
+  background-color: #d4af37;
+  color: #1a1a1a;
+  text-decoration: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  border: 2px solid #d4af37;
+}
+
+.cta-btn-whatsapp {
+  padding: 15px 40px;
+  background-color: transparent;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 2px solid #fff;
+  transition: all 0.3s ease;
+}
+
+.cta-btn-primary:hover {
+  background-color: transparent;
+  color: #fff;
+  border-color: #fff;
+}
+
+.cta-btn-whatsapp:hover {
+  background-color: #25d366; /* WhatsApp Green */
+  border-color: #25d366;
+  color: #fff;
+}
+
+/* --- CTA RESPONSIVENESS --- */
+
+@media (max-width: 768px) {
+  .products-final-cta {
+    padding: 80px 5%;
+    background-attachment: scroll; /* Disable parallax for smoother mobile performance */
+  }
+
+  .cta-title {
+    font-size: 2rem;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .cta-btn-primary, .cta-btn-whatsapp {
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+  }
+}
+
+/* --- ULTIMATE CTA CENTERING & RESPONSIVE FIX --- */
+.products-final-cta {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.cta-container {
+  width: 100% !important;
+  margin: 0 auto !important; /* Forces horizontal center */
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important; /* Centers children like title/p/buttons */
+  justify-content: center !important;
+}
+
+.cta-content {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+.cta-buttons {
+  display: flex !important;
+  justify-content: center !important; /* Centers buttons horizontally */
+  align-items: center !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  gap: 20px;
+}
+
+/* Specific Tablet & Mobile Fix */
+@media (max-width: 991px) {
+  .cta-buttons {
+    flex-direction: column !important; /* Stacks buttons for better touch targets */
+    gap: 15px !important;
+  }
+
+  .cta-btn-primary, 
+  .cta-btn-whatsapp {
+    width: 100% !important;
+    max-width: 320px !important; /* Keeps buttons from getting too wide */
+    margin: 0 auto !important; /* Mathematical centering */
+    display: block !important;
+    box-sizing: border-box !important;
+  }
+
+  .cta-title {
+    width: 100% !important;
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 480px) {
+  .products-final-cta {
+    padding: 60px 20px !important;
+  }
+  
+  .cta-title {
+    font-size: 1.8rem !important;
+  }
+}
